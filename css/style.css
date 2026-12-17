@@ -1,0 +1,113 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* HEADER */
+
+.header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 4%;
+}
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.star {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.moon {
+    display: block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    box-shadow: -7px 5px 0 0 #ffffff;
+}
+
+
+/* MENÚ */
+
+.home {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.portals {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    padding: 20px;
+}
+
+.portal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 365px;
+    max-width: 100%;
+    height: 88px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ffffff;
+    border-radius: 100px;
+    font-size: 18px;
+    font-weight: 400;
+    transition: background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
+
+.portal:hover,
+.portal:focus-visible {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+
+/* FOOTER INDEX */
+
+.footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 15px;
+    font-weight: 300;
+}
+
+
+
