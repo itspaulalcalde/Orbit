@@ -70,3 +70,4 @@ if (typeof jQuery !== "undefined") {
     });
 
 }
+
