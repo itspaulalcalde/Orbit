@@ -254,6 +254,347 @@ body.light-mode .date-selector {
 
 
 
+
+
+
+
+
+/* ------------------------------
+   4) SOLAR ECLIPSE
+------------------------------ */
+
+
+/* CONTENEDOR PRINCIPAL */
+
+.eclipse-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* SECCIÓN DEL ECLIPSE */
+
+.eclipse-section {
+    width: 100%;
+    min-height: 665px;
+    background: #000000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 20px;
+    overflow: hidden;
+}
+
+.eclipse-section h1 {
+    font-size: 24px;
+    font-weight: 400;
+}
+
+
+/* SOL Y LUNA */
+
+.eclipse-display {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin-top: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.eclipse-sun,
+.eclipse-moon {
+    position: absolute;
+    width: 164px;
+    height: 164px;
+    border-radius: 50%;
+}
+
+.eclipse-sun {
+    background: #ffffff;
+    z-index: 1;
+}
+
+.eclipse-moon {
+    background: #000000;
+    border: 1px solid #ffffff;
+    z-index: 2;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* RESPLANDOR */
+
+.eclipse-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,0.7),
+        transparent 70%
+    );
+    filter: blur(7px);
+    transition: opacity 0.3s ease;
+}
+
+
+/* DESLIZADOR */
+
+.eclipse-controls {
+    width: 490px;
+    max-width: 85%;
+    margin-top: 20px;
+}
+
+#eclipseRange {
+    width: 100%;
+    height: 18px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: grab;
+}
+
+#eclipseRange::-webkit-slider-runnable-track {
+    height: 2px;
+    background: #ffffff;
+}
+
+#eclipseRange::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+#eclipseRange::-moz-range-track {
+    height: 2px;
+    background: #ffffff;
+}
+
+#eclipseRange::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+
+/* DATOS DEL ECLIPSE */
+
+.eclipse-data {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    margin-top: 25px;
+}
+
+.eclipse-item {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.eclipse-item span {
+    color: #999999;
+    font-size: 12px;
+    font-weight: 300;
+}
+
+.eclipse-item p {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 300;
+}
+
+
+/* INSTRUCCIÓN */
+
+.eclipse-instruction {
+    color: #777777;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 45px;
+}
+
+
+/* SEPARADOR */
+
+.eclipse-divider {
+    min-height: 100px;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: #888888;
+    font-size: 16px;
+}
+
+.eclipse-divider div {
+    flex: 1;
+    height: 1px;
+    background: #555555;
+}
+
+
+/* FASES DEL ECLIPSE */
+
+.eclipse-phases {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px;
+}
+
+.phases-list {
+    width: 560px;
+    max-width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.phase {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.phase-sun {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #eeeeee;
+}
+
+
+/* FASES PARCIALES */
+
+.phase-crescent-one::after,
+.phase-crescent-two::after {
+    content: "";
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #000000;
+}
+
+.phase-crescent-one::after {
+    left: 11px;
+}
+
+.phase-crescent-two::after {
+    right: 11px;
+}
+
+
+/* CORONA SOLAR */
+
+.phase-corona {
+    background: #000000;
+    border: 1px solid #ffffff;
+    box-shadow:
+        0 0 8px 3px rgba(255,255,255,0.8),
+        0 0 22px 7px rgba(255,255,255,0.2);
+}
+
+
+/* ECLIPSE TOTAL */
+
+.phase-total {
+    background: #000000;
+    border: 1px solid #ffffff;
+    box-shadow:
+        0 0 12px 5px rgba(255,255,255,0.75),
+        0 0 30px 12px rgba(255,255,255,0.3);
+}
+
+.eclipse-phases h2 {
+    margin-top: 90px;
+    color: #777777;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .eclipse-section {
+        min-height: 600px;
+    }
+
+    .eclipse-display {
+        width: 260px;
+        height: 260px;
+    }
+
+    .eclipse-sun,
+    .eclipse-moon {
+        width: 145px;
+        height: 145px;
+    }
+
+    .eclipse-data {
+        gap: 5px;
+    }
+
+    .eclipse-item span {
+        font-size: 9px;
+    }
+
+    .eclipse-item p {
+        font-size: 9px;
+    }
+
+    .phases-list {
+        gap: 4px;
+    }
+
+    .phase-sun,
+    .phase-crescent-one::after,
+    .phase-crescent-two::after {
+        width: 28px;
+        height: 28px;
+    }
+
+    .phase-crescent-one::after {
+        left: 8px;
+    }
+
+    .phase-crescent-two::after {
+        right: 8px;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
 /* 3) SUNRISE & SUNSET */
 
 .sunrise-page {
