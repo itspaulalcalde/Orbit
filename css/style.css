@@ -258,7 +258,6 @@ body.light-mode .date-selector {
 
 
 
-
 /* ------------------------------
    4) SOLAR ECLIPSE
 ------------------------------ */
@@ -533,7 +532,6 @@ body.light-mode .date-selector {
     letter-spacing: 1px;
 }
 
-
 /* RESPONSIVE */
 
 @media (max-width: 600px) {
@@ -687,6 +685,102 @@ body.light-mode .date-selector {
     text-align: left;
 }
 
+/* TRAGALUZ */
+
+.skylight-section {
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.skylight-spot{
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 115px);
+    height: calc(100dvh - 115px);
+    min-height: 420px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.skylight-stage.dragging{
+    cursor: grabbing;
+}
+
+.room{
+    position: absolute;
+    inset: 0;
+}
+
+.room-surface{
+    position: absolute;
+    inset: 0;
+}
+
+.room-walls{
+    background: linear-gradient(
+        to bottom,
+        #b2b2b2 45%,
+        #c6c6c6 75%,
+        #bdbdbd 94%
+    );
+}
+
+.room-walls-left{
+    background: linear-gradient(to bottom, #cbcbcb, #d5d5d5);
+    clip-path: polygon(0 50%, 12% 58%, 12% 94%, 0 100%);
+}
+
+.room-walls-right{
+    background: linear-gradient(to bottom, #bababa, #c4c4c4);
+    clip-path: polygon(110% 50%, 88% 58%, 88% 94%, 11%0 100%);
+}
+
+.room-floor{
+    background: #3a3a3a;
+    clip-path: polygon(0 50%, 12% 58%, 12% 94%, 0 100%);
+}
+
+.room-ceiling{
+    background: linear-gradient(to bottom, #767676, #888888);
+    clip-path: polygon(
+        0 0, 100% 0, 100% 50%,
+        88% 58%, 12% 58%, 0 50%
+    );
+}
+
+.skylight-wall{
+    position: absolute;
+    left: 28%;
+    top: 8%;
+    width: 44%;
+    height: 44%;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #dadada, #c6c6c6);
+}
+
+.light-beam{
+    width: 88%;
+    height: 200%;
+    position: absolute;
+    left: 6%;
+    top: 50%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.8),
+        rgba(255, 255, 255, 0.3) 45%,
+        transparent 85%
+    );
+    filter: blur(12px);
+    transform-origin: top center;
+
+
+}
 
 
 
