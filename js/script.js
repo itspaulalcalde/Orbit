@@ -22,6 +22,7 @@ if (typeof jQuery !== "undefined") {
 
 
 
+
 // MOON PHASES
 
 if (typeof jQuery !== "undefined") {
