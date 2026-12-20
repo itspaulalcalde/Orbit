@@ -696,7 +696,6 @@ if ($("#hoyFase").length > 0) {
     });
 
 
-    // Dibujamos el calendario por primera vez (mes de hoy)
     dibujarCalendario();
 
 }
