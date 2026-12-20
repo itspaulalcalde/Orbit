@@ -22,19 +22,26 @@ a {
     color: inherit;
 }
 
-
-
-
 /* INDEX */
 /* HEADER */
 
+main {
+    padding-top: 100px;
+}
+
 .header {
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 40px 4%;
+    background-color: #000000;
 }
+
 
 /* LOGO */
 
