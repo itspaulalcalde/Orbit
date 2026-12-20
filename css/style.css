@@ -163,9 +163,11 @@ a {
 .moon-page {
     flex: 1;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 40px 20px;
+    gap: 100px;
 }
 
 
@@ -179,6 +181,12 @@ a {
     align-items: center;
     text-align: center;
     gap: 20px;
+}
+
+
+.moon-info-section {
+    width: 100%;
+    flex-shrink: 0;
 }
 
 .birth-date h1 {
@@ -254,98 +262,146 @@ body.light-mode .date-selector {
 
 
  
+
+ 
 /* ------------------------------
-   MOON INFORMATION
+   MOON FACTS
 ------------------------------ */
 
 
-/* FONDO Y CONTENEDOR */
+/* CONTENEDOR GENERAL */
 
-.moon-info-page {
-    flex: 1;
+.moon-facts {
+    width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
     background-color: #000000;
     color: #ffffff;
-    min-height: 700px;
 }
 
-.moon-info-section {
+
+/* BLOQUES */
+
+.moon-fact-panel {
+    position: relative;
     width: 100%;
+    height: 540px;
+    min-height: 540px;
+    background-color: #000000;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 60px 20px;
+    overflow: hidden;
 }
 
 
-/* IMAGEN Y ELEMENTOS */
+/* COMPOSICIÓN */
 
-.moon-info-visual {
+.moon-fact-content {
     position: relative;
-    width: 370px;
-    height: 370px;
+    width: 520px;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 
-/* IMAGEN DE LA LUNA */
+/* IMAGEN LUNA */
 
-.moon-info-image {
-    width: 100%;
-    height: 100%;
+.moon-fact-image {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 195px;
+    height: 195px;
+
     object-fit: cover;
     border-radius: 50%;
 }
 
 
-/* PUNTO NEGRO */
+/* PUNTOS */
 
-.moon-info-point {
+.moon-fact-dot {
     position: absolute;
-    top: 23%;
-    right: 28%;
-
-    width: 40px;
-    height: 40px;
-
+    width: 22px;
+    height: 22px;
     background-color: #ffffff;
     border-radius: 50%;
     z-index: 2;
 }
 
 
-/* BOCADILLO INFORMATIVO */
+/* POSICIÓN PUNTOS */
 
-.moon-info-bubble {
+.dot-one {
+    top: 35px;
+    right: 175px;
+}
+
+.dot-two {
+    bottom: 35px;
+    right: 175px;
+}
+
+.dot-three {
+    top: 50%;
+    left: 165px;
+    transform: translateY(-50%);
+}
+
+
+/* BOCADILLOS */
+
+.moon-fact-bubble {
     position: absolute;
-    top: 0;
-    left: 76%;
 
-    width: 455px;
-    min-height: 120px;
+    width: 250px;
+    min-height: 65px;
 
     display: flex;
     align-items: center;
 
-    padding: 30px 45px;
+    padding: 18px 28px;
 
     background-color: #ffffff;
     color: #000000;
 
-    border-radius: 70px;
+    border-radius: 50px;
     z-index: 3;
 }
 
-.moon-info-bubble p {
-    font-size: 14px;
-    line-height: 1.4;
-    font-weight: 300;
+.moon-fact-bubble p {
+    font-size: 9px;
+    line-height: 1.35;
+    font-weight: 400;
     text-transform: uppercase;
 }
 
-.moon-info-bubble strong {
-    font-weight: 600;
+.moon-fact-bubble strong {
+    font-weight: 700;
+}
+
+
+/* POSICIÓN BOCADILLOS */
+
+.bubble-one {
+    top: 15px;
+    left: calc(50% + 70px);
+}
+
+.bubble-two {
+    bottom: 15px;
+    left: calc(50% + 70px);
+}
+
+.bubble-three {
+    top: 50%;
+    right: calc(50% + 70px);
+    transform: translateY(-50%);
 }
 
 
@@ -625,61 +681,6 @@ body.light-mode .date-selector {
     font-weight: 300;
     letter-spacing: 1px;
 }
-
-/* RESPONSIVE */
-
-@media (max-width: 600px) {
-
-    .eclipse-section {
-        min-height: 600px;
-    }
-
-    .eclipse-display {
-        width: 260px;
-        height: 260px;
-    }
-
-    .eclipse-sun,
-    .eclipse-moon {
-        width: 145px;
-        height: 145px;
-    }
-
-    .eclipse-data {
-        gap: 5px;
-    }
-
-    .eclipse-item span {
-        font-size: 9px;
-    }
-
-    .eclipse-item p {
-        font-size: 9px;
-    }
-
-    .phases-list {
-        gap: 4px;
-    }
-
-    .phase-sun,
-    .phase-crescent-one::after,
-    .phase-crescent-two::after {
-        width: 28px;
-        height: 28px;
-    }
-
-    .phase-crescent-one::after {
-        left: 8px;
-    }
-
-    .phase-crescent-two::after {
-        right: 8px;
-    }
-
-}
-
-
-
 
 
 
