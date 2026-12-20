@@ -23,8 +23,10 @@ a {
 }
 
 
+
+
 /* INDEX */
-/* Header */
+/* HEADER */
 
 .header {
     position: relative;
@@ -34,6 +36,8 @@ a {
     padding: 40px 4%;
 }
 
+/* LOGO */
+
 .logo {
     position: absolute;
     left: 50%;
@@ -41,65 +45,16 @@ a {
     font-size: 52px;
     font-weight: 700;
     letter-spacing: -2px;
-}
-
-.star {
-    font-size: 40px;
-    line-height: 1;
-}
-
-.moon {
-    display: block;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    box-shadow: -7px 5px 0 0 #ffffff;
-}
-
-.header .star,
-.header .moon {
-    appearance: none;
-    -webkit-appearance: none;
-    background: transparent;
-    border: none;
-    padding: 0;
     color: var(--foreground);
-    cursor: pointer;
 }
 
 
-.header .star {
-    font-size: 35px;
-    line-height: 1;
-}
 
-.header .moon {
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    box-shadow: -7px 5px 0 0 var(--foreground);
-}
 
-.header .moon {
-    position: relative;
-    width: 35px;
-    height: 35px;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    cursor: pointer;
-}
 
-.header .moon::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 8px;
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    box-shadow: -7px 5px 0 0 var(--foreground, #ffffff);
-}
+
+
+
 
 
 /* Menú */
