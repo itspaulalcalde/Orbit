@@ -300,6 +300,124 @@ if ($("#skylightSpot").length > 0) {
 
 }
 
+// ECLIPSES POR AÑO
+
+if ($("#eclipseCards").length > 0) {
+
+    var eclipseApi = "https://aa.usno.navy.mil/api/eclipses/solar/year?year=";
+
+    var firstYear = 1800;
+    var lastYear = 2050;
+    var eclipseToday = new Date();
+    var eclipseYear = eclipseToday.getFullYear();
+
+    function showEclipses(eclipses) {
+
+        $("#eclipseCards").empty();
+
+        if (eclipses.length === 0) {
+
+            $("#eclipseStatus").text("NO SOLAR ECLIPSES FOUND IN " + eclipseYear);
+
+        } else {
+
+            $("#eclipseStatus").text("");
+
+            for (var i = 0; i < eclipses.length; i++) {
+
+                var eclipse = eclipses[i];
+
+                var month = eclipse.month;
+                var day = eclipse.day;
+
+                if (month < 10) {
+                    month = "0" + month;
+                }
+
+                if (day < 10) {
+                    day = "0" + day;
+                }
+
+                var date = eclipse.year + "/" + month + "/" + day;
+
+                var type = eclipse.event.split(" of ")[0];
+
+                var card =
+                    '<article class="eclipse-card">' +
+                        '<p class="eclipse-card-date">' + date + '</p>' +
+                        '<h3 class="eclipse-card-type">' + type + '</h3>' +
+                    '</article>';
+
+                $("#eclipseCards").append(card);
+            }
+
+            $("#eclipseCards").hide().fadeIn(400);
+        }
+    }
+
+    function loadEclipses() {
+
+        $("#eclipseCards").empty();
+        $("#eclipseStatus").text("LOADING ECLIPSES...");
+
+        fetch(eclipseApi + eclipseYear)
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (data) {
+                console.log(data);    
+                showEclipses(data.eclipses_in_year);
+            })
+            .catch(function () {       
+                $("#eclipseStatus").text("COULD NOT LOAD THE ECLIPSES. TRY AGAIN LATER.");
+            });
+    }
+
+
+    var yearsHtml = "";
+
+    for (var year = firstYear; year <= lastYear; year++) {
+        yearsHtml = yearsHtml + "<li>" + year + "</li>";
+    }
+
+    $("#eclipseYearList").html(yearsHtml);
+
+    $("#eclipseYearList li").eq(eclipseYear - firstYear).addClass("eclipse-year-selected");
+    $("#eclipseYearButton").text(eclipseYear);
+
+    $("#eclipseYearButton").on("click", function () {
+
+        $("#eclipseYearList").stop(true, true).slideToggle(200);
+
+        $(this).toggleClass("abierto");
+
+        $(this).attr("aria-expanded", $(this).hasClass("abierto"));
+
+        $("#eclipseYearList").scrollTop((eclipseYear - firstYear - 1) * 34);
+
+    });
+
+    $("#eclipseYearList li").on("click", function () {
+
+        eclipseYear = Number($(this).text());
+
+        $("#eclipseYearList li").removeClass("eclipse-year-selected");
+        $(this).addClass("eclipse-year-selected");
+
+        $("#eclipseYearButton").text(eclipseYear);
+
+        $("#eclipseYearList").slideUp(200);
+        $("#eclipseYearButton").removeClass("abierto");
+        $("#eclipseYearButton").attr("aria-expanded", "false");
+
+        loadEclipses();
+
+    });
+
+    loadEclipses();
+
+}
+
 
 
 // MOON PHASES 
@@ -465,6 +583,7 @@ if ($("#hoyFase").length > 0) {
 
     }
 
+    
 
     // PASO 5: LA LUNA PRINCIPAL 
 

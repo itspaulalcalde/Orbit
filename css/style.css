@@ -850,23 +850,20 @@ body.light-mode .cal-fase::after {
 
 .eclipse-year-list {
     display: none;
-    padding-bottom: 12px;
     max-height: 136px;
+    padding-bottom: 12px;
     overflow-y: auto;
     list-style: none;
-    scrollbar-width: none;
-}
-
-.eclipse-year-list::-webkit-scrollbar {
-    display: none;
+    scrollbar-width: thin;
+    scrollbar-color: #555555 #000000;
 }
 
 .eclipse-year-list li {
     height: 34px;
-    font-size: 22px;
-    font-weight: 300;
     padding-left: 45px;
     color: #888888;
+    font-size: 22px;
+    font-weight: 300;
     line-height: 34px;
     cursor: pointer;
     transition: color 0.2s ease;
