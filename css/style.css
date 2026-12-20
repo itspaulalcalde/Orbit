@@ -253,6 +253,100 @@ body.light-mode .date-selector {
 }
 
 
+ 
+/* ------------------------------
+   MOON INFORMATION
+------------------------------ */
+
+
+/* FONDO Y CONTENEDOR */
+
+.moon-info-page {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000000;
+    color: #ffffff;
+    min-height: 700px;
+}
+
+.moon-info-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+
+/* IMAGEN Y ELEMENTOS */
+
+.moon-info-visual {
+    position: relative;
+    width: 370px;
+    height: 370px;
+}
+
+
+/* IMAGEN DE LA LUNA */
+
+.moon-info-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+/* PUNTO NEGRO */
+
+.moon-info-point {
+    position: absolute;
+    top: 23%;
+    right: 28%;
+
+    width: 40px;
+    height: 40px;
+
+    background-color: #ffffff;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+
+/* BOCADILLO INFORMATIVO */
+
+.moon-info-bubble {
+    position: absolute;
+    top: 0;
+    left: 76%;
+
+    width: 455px;
+    min-height: 120px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 30px 45px;
+
+    background-color: #ffffff;
+    color: #000000;
+
+    border-radius: 70px;
+    z-index: 3;
+}
+
+.moon-info-bubble p {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.moon-info-bubble strong {
+    font-weight: 600;
+}
 
 
 
