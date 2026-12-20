@@ -786,6 +786,145 @@ body.light-mode .cal-fase::after {
     margin-top: 45px;
 }
 
+/* ECLIPSE POR AÑOS */
+
+.eclipse-official{
+    padding: 100px 4% 80px;
+}
+
+.eclipse-official-head{
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.eclipse-official-head h2{
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 56px;
+}
+
+.eclipse-year {
+    position: relative;
+    width: 150px;
+    height: 56px;
+}
+
+.eclipse-year-box {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: #000000;
+    border: 1px solid #ffffff;
+    border-radius: 28px;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.eclipse-year-button {
+    width: 100%;
+    height: 54px;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 300;
+    padding-left: 45px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+}
+
+.eclipse-year-button::after {
+    font-size: 16px;
+    content: "▽";
+}
+
+.eclipse-year-button.abierto::after {
+    content: "△";
+}
+
+.eclipse-year-list {
+    display: none;
+    padding-bottom: 12px;
+    max-height: 136px;
+    overflow-y: auto;
+    list-style: none;
+    scrollbar-width: none;
+}
+
+.eclipse-year-list::-webkit-scrollbar {
+    display: none;
+}
+
+.eclipse-year-list li {
+    height: 34px;
+    font-size: 22px;
+    font-weight: 300;
+    padding-left: 45px;
+    color: #888888;
+    line-height: 34px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.eclipse-year-list li:hover,
+.eclipse-year-list li.eclipse-year-selected {
+    color: #ffffff;
+}
+
+.eclipse-status {
+    margin-top: 40px;
+    color: #999999;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.eclipse-status:empty {
+    margin-top: 0;
+}
+
+.eclipse-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 78px;
+    margin-top: 70px;
+}
+
+.eclipse-card {
+    width: 352px;
+    max-width: 100%;
+    padding: 24px 26px 26px;
+    border: 1px solid #ffffff;
+    border-radius: 40px;
+}
+
+.eclipse-card-date {
+    color: #999999;
+    font-size: 20px;
+    font-weight: 300;
+}
+
+.eclipse-card-type {
+    margin: 12px 0 14px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.eclipse-card-info {
+    font-size: 15px;
+    font-weight: 300;
+    color: #999999;
+    text-transform: uppercase;
+
+}
 
 /* SEPARADOR */
 
