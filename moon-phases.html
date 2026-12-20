@@ -30,32 +30,35 @@
     </header>
 
 
-<!-- MOON PHASES -->
+    <!-- MAIN -->
 
-    <main class="moon-page">
+    <main class="lunar-page">
 
-        <section class="birth-date">
+        <!-- 1) LA LUNA DE HOY -->
 
-            <h1>MOON PHASES</h1>
+        <section class="lunar-hoy" id="hoy">
 
-            <p>Discover the moon on the day you were born.</p>
+            <!-- La luna se dibuja desde el JS -->
+            <div class="luna lunar-hoy__luna" id="hoyLuna"
+                 role="img" aria-label="Moon phase today"></div>
 
-            <div class="calendar">
+            <div class="lunar-hoy__info">
 
-                <button type="button"
-                        class="calendar-btn"
-                        aria-expanded="false">
+                <p class="lunar-hoy__fecha" id="hoyFecha">MOON PHASE</p>
 
-                    <span>SELECT YOUR BIRTH DATE</span>
+                <h1 id="hoyFase">LOADING...</h1>
 
-                </button>
+                <div class="lunar-datos">
 
-                <div class="calendar-content">
+                    <div class="lunar-datos__item">
+                        <span>ILLUMINATION:</span>
+                        <p id="hoyIluminacion">-</p>
+                    </div>
 
-                    <input type="date"
-                        id="birth-date"
-                        class="date-selector"
-                        aria-label="Birth date">
+                    <div class="lunar-datos__item">
+                        <span>AGE:</span>
+                        <p id="hoyEdad">-</p>
+                    </div>
 
                 </div>
 
@@ -64,7 +67,101 @@
         </section>
 
 
+        <!-- 2) FECHA DE NACIMIENTO -->
 
+        <section class="lunar-nacimiento" id="buscar">
+
+            <div class="lunar-form">
+
+                <h2>FIND YOUR MOON BIRTH DATE</h2>
+
+                <div class="lunar-form__fila">
+
+                    <!-- La fecha se elige en el calendario de abajo -->
+                    <div class="lunar-selector">
+
+                        <input type="text" id="birth-date" class="lunar-fecha"
+                               placeholder="YYYY/M/D" readonly>
+
+                        <a href="#calendario" class="lunar-icono"
+                           aria-label="Go to the calendar"></a>
+
+                    </div>
+
+                    <button type="button" id="botonTrace"
+                            class="lunar-boton">TRACE</button>
+
+                </div>
+
+                <p class="lunar-error" id="errorLunar"></p>
+
+            </div>
+
+            <!-- Tarjeta del resultado (aparece al pulsar TRACE) -->
+
+            <div class="lunar-tarjeta" id="tarjetaNacimiento">
+
+                <div class="lunar-tarjeta__fila">
+
+                    <div class="luna" id="nacLuna"
+                         role="img" aria-label="Moon phase on your birth date"></div>
+
+                    <div>
+                        <p class="lunar-tarjeta__fecha" id="nacFecha"></p>
+                        <h3 id="nacFase"></h3>
+                        <p class="lunar-tarjeta__datos" id="nacDatos"></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 3) CALENDARIO INTERACTIVO -->
+
+        <section class="lunar-calendario" id="calendario">
+
+            <div class="cal-cabecera">
+
+                <button type="button" class="cal-flecha" id="calAnterior"
+                        aria-label="Previous month">‹</button>
+
+                <h2>
+                    <span id="calMes"></span>
+                    <select id="calAnio" class="cal-anio" aria-label="Year"></select>
+                </h2>
+
+                <button type="button" class="cal-flecha" id="calSiguiente"
+                        aria-label="Next month">›</button>
+
+            </div>
+
+            <div class="cal-semana">
+                <span>M</span>
+                <span>T</span>
+                <span>W</span>
+                <span>T</span>
+                <span>F</span>
+                <span>S</span>
+                <span>S</span>
+            </div>
+
+            <div class="cal-dias" id="calDias"></div>
+
+        </section>
+
+
+        <!-- 4) PRÓXIMAS FASES -->
+
+        <section class="lunar-proximas">
+
+            <h2>UPCOMING LUNAR PHASES</h2>
+
+            <div class="lunar-lista" id="listaProximas"></div>
+
+        </section>
 
     </main>
 
