@@ -302,3 +302,171 @@ if ($("#skylightSpot").length > 0) {
 
 
 
+// MOON PHASES 
+if ($("#hoyFase").length > 0) {
+
+
+    // PASO 1: VARIABLES
+
+    var urlApi = "https://aa.usno.navy.mil/api/";
+    var coordenadas = "40.42,-3.70";      
+
+   
+    var fechaActual = new Date();
+    var anioHoy = fechaActual.getFullYear();
+    var mesHoy = fechaActual.getMonth() + 1;     
+    var diaHoy = fechaActual.getDate();
+
+    var anioVista = anioHoy;
+    var mesVista = mesHoy;
+
+    var fechaElegida = null;
+
+ 
+    var datosFase = {
+        "New Moon":      { iluminacion: 0,   edad: 0 },
+        "First Quarter": { iluminacion: 50,  edad: 7.4 },
+        "Full Moon":     { iluminacion: 100, edad: 14.8 },
+        "Last Quarter":  { iluminacion: 50,  edad: 22.1 }
+    };
+
+    var nombresMes = [
+        "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+        "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+    ];
+
+
+    // PASO 2: FUNCIONES PEQUEÑAS
+
+    function formatoFecha(anio, mes, dia) {
+        return anio + "/" + mes + "/" + dia;
+    }
+
+
+    function lunaHtml(iluminacion, fase) {
+
+
+        var creciente = (fase.indexOf("Waxing") !== -1 || fase === "First Quarter");
+
+        var lado = 1;
+
+        if (creciente === false) {
+            lado = -1;
+        }
+
+        var k = 1 - 2 * (iluminacion / 100);
+
+        var puntos = [
+            "50% 0%",
+            (50 + 60 * lado) + "% 0%",
+            (50 + 60 * lado) + "% 100%",
+            "50% 100%"
+        ];
+
+        for (var grados = 90; grados >= -90; grados = grados - 5) {
+
+            var radianes = grados * Math.PI / 180;
+
+            var x = lado * k * Math.cos(radianes);
+            var y = Math.sin(radianes);
+
+            puntos.push(
+                (50 + 50 * x).toFixed(1) + "% " +
+                (50 + 50 * y).toFixed(1) + "%"
+            );
+        }
+
+        var recorte = "polygon(" + puntos.join(", ") + ")";
+
+        return '<div class="luna__sombra"></div>' +
+               '<div class="luna__brillo">' +
+                   '<div class="luna__luz" style="-webkit-clip-path: ' + recorte +
+                   '; clip-path: ' + recorte + ';"></div>' +
+               '</div>';
+    }
+
+
+    // PASO 3: FUNCIÓN QUE LLAMA A LA API
+
+    function llamarApi(ruta, cuandoLlegue) {
+
+        $.getJSON(urlApi + ruta, function (datos) {
+
+            console.log(ruta, datos);      
+            cuandoLlegue(datos);
+
+        }).fail(function () {
+
+            console.log("Error al llamar a la API: " + ruta);
+            $("#errorLunar").text("COULD NOT LOAD THE MOON DATA. TRY AGAIN LATER.");
+
+        });
+
+    }
+
+
+    // PASO 4: FASE, ILUMINACIÓN Y EDAD DE UN DÍA 
+
+    function consultarDia(anio, mes, dia, cuandoTermine) {
+
+        // LLAMADA 1: fase e iluminación de ese día
+        var rutaDia = "rstt/oneday?date=" + anio + "-" + mes + "-" + dia +
+                      "&coords=" + coordenadas;
+
+        llamarApi(rutaDia, function (datosDia) {
+
+            var info = datosDia.properties.data;
+
+            var fase = info.curphase;                       
+            var iluminacion = parseFloat(info.fracillum);   
+
+            // LLAMADA 2: la edad es el tiempo desde la última luna nueva
+            var desde = new Date(anio, mes - 1, dia - 30);
+
+            var rutaFases = "moon/phases/date?date=" +
+                            desde.getFullYear() + "-" +
+                            (desde.getMonth() + 1) + "-" +
+                            desde.getDate() + "&nump=8";
+
+            llamarApi(rutaFases, function (datosFases) {
+
+                var referencia = Date.UTC(anio, mes - 1, dia, 12, 0);   
+                var ultimaNueva = 0;
+                var lista = datosFases.phasedata;
+
+
+                for (var i = 0; i < lista.length; i++) {
+
+                    if (lista[i].phase === "New Moon") {
+
+                        var hora = lista[i].time.split(":");
+
+                        var momento = Date.UTC(
+                            lista[i].year,
+                            lista[i].month - 1,
+                            lista[i].day,
+                            Number(hora[0]),
+                            Number(hora[1])
+                        );
+
+                        if (momento <= referencia) {
+                            ultimaNueva = momento;
+                        }
+                    }
+                }
+
+                var edad = ((referencia - ultimaNueva) / 86400000).toFixed(1);
+
+                cuandoTermine(fase, iluminacion, edad);
+
+            });
+
+        });
+
+    }
+
+
+}
+
+
+
