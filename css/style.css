@@ -160,98 +160,409 @@ a {
 
 /* 2) MOON PHASES */
 
-.moon-page {
+/* PÁGINA */
+
+.lunar-page {
     flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px 20px;
-}
-
-
-/* Birth Date */
-
-.birth-date {
-    width: 100%;
-    max-width: 500px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap: 20px;
+    gap: 100px;
+    padding: 20px 4% 80px;
 }
 
-.birth-date h1 {
-    font-size: 24px;
+
+/* LA LUNA DIBUJADA
+   Una sola foto de la luna llena (img/moon.png) usada dos veces:
+   - .luna__sombra: la foto muy oscura (la parte sin luz)
+   - .luna__luz: la foto normal, recortada con clip-path desde el JS
+     (solo se ve la parte iluminada de ese día)
+   Si no existe la foto, se ve un degradado gris */
+
+.luna {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #000000;
+    flex-shrink: 0;
+}
+
+.luna__sombra,
+.luna__luz {
+    position: absolute;
+    inset: 0;
+    background:
+        url("../img/moon.png") center / cover no-repeat,
+        radial-gradient(circle at 40% 35%, #f2f2f2, #8c8c8c);
+}
+
+.luna__sombra {
+    filter: brightness(0.12);
+}
+
+/* Caja que difumina un poco el borde entre luz y sombra */
+
+.luna__brillo {
+    position: absolute;
+    inset: -6px;
+    filter: blur(2px);
+}
+
+.luna__luz {
+    inset: 6px;
+}
+
+
+/* 1) LA LUNA DE HOY */
+
+.lunar-hoy {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 90px;
+}
+
+.lunar-hoy__luna {
+    width: 350px;
+    max-width: 45%;
+}
+
+.lunar-hoy__fecha {
+    color: #999999;
+    font-size: 18px;
+    font-weight: 300;
+}
+
+.lunar-hoy__info h1 {
+    margin: 25px 0 35px;
+    font-size: 56px;
     font-weight: 400;
+    text-transform: uppercase;
 }
 
-.birth-date p {
-    font-size: 14px;
+.lunar-datos {
+    display: flex;
+    gap: 90px;
+}
+
+.lunar-datos__item {
+    text-align: center;
+}
+
+.lunar-datos__item span {
+    display: block;
+    margin-bottom: 25px;
+    color: #999999;
+    font-size: 18px;
+    font-weight: 300;
+}
+
+.lunar-datos__item p {
+    font-size: 18px;
     font-weight: 300;
 }
 
 
-/* CALENDAR */
+/* 2) FECHA DE NACIMIENTO */
 
-.calendar {
-    width: 320px;
-    max-width: 100%;
-    border: 1px solid #999999;
-    border-radius: 30px;
-    overflow: hidden;
-    margin-top: 20px;
-}
-
-.calendar-btn {
+.lunar-nacimiento {
     width: 100%;
-    padding: 20px 25px;
+    max-width: 1100px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: transparent;
-    color: var(--foreground);
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 300;
+    flex-wrap: wrap;
+    gap: 40px;
 }
 
-.calendar-btn::after {
-    content: "+";
-    font-size: 18px;
+.lunar-form h2 {
+    font-size: 22px;
+    font-weight: 400;
 }
 
-.calendar-btn.abierto::after {
-    content: "−";
+.lunar-form__fila {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    margin-top: 25px;
 }
 
-.calendar-content {
-    display: none;
-    padding: 0 25px 25px;
+/* Campo de fecha + icono del calendario encima (position) */
+
+.lunar-selector {
+    position: relative;
+    width: 330px;
+    max-width: 100%;
 }
 
-.date-selector {
+.lunar-fecha {
     width: 100%;
-    min-width: 0;
     height: 45px;
-    padding: 0 15px;
+    padding-right: 40px;
     background: transparent;
-    color: var(--foreground);
-    border: 1px solid #999999;
-    border-radius: 30px;
+    color: inherit;
+    border: none;
+    border-bottom: 1px solid #999999;
+    outline: none;
     font-family: inherit;
+    font-size: 20px;
+    font-weight: 300;
+}
+
+.lunar-fecha::placeholder {
+    color: #999999;
+}
+
+.lunar-icono {
+    position: absolute;
+    right: 4px;
+    top: 12px;
+    width: 22px;
+    height: 20px;
+    border: 2px solid #999999;
+    border-top-width: 6px;
+    border-radius: 3px;
+}
+
+.lunar-boton {
+    width: 172px;
+    height: 56px;
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.lunar-boton:hover {
+    opacity: 0.6;
+}
+
+.lunar-error {
+    margin-top: 15px;
+    color: #999999;
     font-size: 13px;
     font-weight: 300;
-    color-scheme: dark;
+}
+
+
+/* TARJETA (resultado de nacimiento y próximas fases) */
+
+.lunar-tarjeta {
+    width: 495px;
+    max-width: 100%;
+    padding: 12px 25px 12px 12px;
+    border: 1px solid currentColor;
+    border-radius: 40px;
+}
+
+#tarjetaNacimiento {
+    display: none;      /* aparece con fadeIn al pulsar TRACE */
+}
+
+.lunar-tarjeta__fila {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.lunar-tarjeta .luna {
+    width: 135px;
+}
+
+.lunar-tarjeta__fecha {
+    color: #999999;
+    font-size: 20px;
+    font-weight: 300;
+}
+
+.lunar-tarjeta h3 {
+    margin: 8px 0 12px;
+    font-size: 24px;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.lunar-tarjeta__datos {
+    color: #999999;
+    font-size: 14px;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+
+/* 3) CALENDARIO INTERACTIVO */
+
+.lunar-calendario {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+}
+
+/* Cabecera: flecha · MES AÑO · flecha */
+
+.cal-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.cal-cabecera h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.cal-flecha {
+    padding: 0 12px;
+    background: transparent;
+    color: inherit;
+    border: none;
+    font-size: 36px;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.cal-flecha:hover {
+    opacity: 0.6;
+}
+
+/* Selector de año (sin aspecto de desplegable) */
+
+.cal-anio {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    color: inherit;
+    border: none;
+    border-bottom: 1px solid #999999;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 400;
+    text-align: center;
     cursor: pointer;
 }
 
-body.light-mode .date-selector {
-    color-scheme: light;
+.cal-anio option {
+    background: #000000;
+    color: #ffffff;
 }
 
+body.light-mode .cal-anio option {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* Semana y días */
+
+.cal-semana,
+.cal-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.cal-dias {
+    row-gap: 30px;
+    margin-top: 30px;
+}
+
+.cal-dia {
+    position: relative;
+    padding: 6px 0;
+    color: #999999;
+    font-size: 18px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.cal-dia:hover {
+    color: inherit;
+}
+
+/* Día de hoy: óvalo relleno */
+
+.cal-hoy {
+    background: #ffffff;
+    color: #000000;
+    border-radius: 30px;
+}
+
+.cal-hoy:hover {
+    color: #000000;
+}
+
+body.light-mode .cal-hoy {
+    background: #000000;
+    color: #ffffff;
+}
+
+body.light-mode .cal-hoy:hover {
+    color: #ffffff;
+}
+
+/* Día elegido: óvalo con borde */
+
+.cal-elegido {
+    border: 1px solid currentColor;
+    border-radius: 30px;
+    color: inherit;
+}
+
+/* Día con fase lunar principal: puntito debajo */
+
+.cal-fase::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+body.light-mode .cal-fase::after {
+    background: #000000;
+}
+
+
+/* 4) PRÓXIMAS FASES */
+
+.lunar-proximas {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.lunar-proximas h2 {
+    margin-bottom: 40px;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.lunar-lista {
+    display: flex;
+    gap: 60px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.lunar-lista .lunar-tarjeta {
+    flex-shrink: 0;
+}
 
  
 /* ------------------------------
@@ -1034,3 +1345,5 @@ body.light-mode .date-selector {
     color: #888888;
     letter-spacing: 1px;
 }
+
+
