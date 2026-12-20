@@ -710,7 +710,7 @@ body.light-mode .date-selector {
     -webkit-user-select: none;
 }
 
-.skylight-stage.dragging{
+.skylight-spot.dragging{
     cursor: grabbing;
 }
 
@@ -724,7 +724,7 @@ body.light-mode .date-selector {
     inset: 0;
 }
 
-.room-walls{
+.room-wall{
     background: linear-gradient(
         to bottom,
         #b2b2b2 45%,
@@ -805,7 +805,7 @@ body.light-mode .date-selector {
 }
 
 .skylight-sun:hover,
-.skylight-stage.dragging .skylight-sun{
+.skylight-spot.dragging .skylight-sun{
     transform: scale(1.15);
 }
 
@@ -823,8 +823,8 @@ body.light-mode .date-selector {
     animation-delay: 1s;
 }
 
-.skylight-stage.touched .skylight-sun::before,
-.skylight-stage.touched .skylight-sun::after{
+.skylight-spot.touched .skylight-sun::before,
+.skylight-spot.touched .skylight-sun::after{
     display: none;
 }
 
@@ -870,7 +870,7 @@ body.light-mode .date-selector {
     }
 }
 
-.skylight-stage.touched .skylight-arrows span{
+.skylight-spot.touched .skylight-arrows span{
     animation: none;
 }
 
