@@ -466,7 +466,241 @@ if ($("#hoyFase").length > 0) {
     }
 
 
+    // PASO 5: LA LUNA PRINCIPAL 
+
+    var peticionActual = 0;    
+
+    function pintarLunaPrincipal(anio, mes, dia) {
+
+        peticionActual = peticionActual + 1;
+        var numero = peticionActual;
+
+        consultarDia(anio, mes, dia, function (fase, iluminacion, edad) {
+
+            if (numero !== peticionActual) {
+                return;
+            }
+
+            $("#hoyFecha").text("MOON PHASE · " + formatoFecha(anio, mes, dia));
+            $("#hoyFase").text(fase);
+            $("#hoyIluminacion").text(iluminacion + "%");
+            $("#hoyEdad").text(edad + " DAYS");
+            $("#hoyLuna").html(lunaHtml(iluminacion, fase));
+
+        });
+    }
+
+    // Al cargar: la luna de hoy
+    pintarLunaPrincipal(anioHoy, mesHoy, diaHoy);
+
+
+    // PASO 6: FECHA DE NACIMIENTO 
+    $("#botonTrace").on("click", function () {
+
+        if (fechaElegida === null) {
+            $("#errorLunar").text("PICK A DATE IN THE CALENDAR FIRST.");
+            return;
+        }
+
+        $("#errorLunar").text("");
+
+        var anio = fechaElegida.anio;
+        var mes = fechaElegida.mes;
+        var dia = fechaElegida.dia;
+
+        consultarDia(anio, mes, dia, function (fase, iluminacion, edad) {
+
+            $("#nacFecha").text(formatoFecha(anio, mes, dia));
+            $("#nacFase").text(fase);
+            $("#nacDatos").text("ILLUMINATION: " + iluminacion + "% · AGE: " + edad + " DAYS");
+            $("#nacLuna").html(lunaHtml(iluminacion, fase));
+
+            $("#tarjetaNacimiento").fadeIn(400);
+
+        });
+
+    });
+
+
+    // PASO 7: PRÓXIMAS FASES (a partir de hoy)
+
+    var rutaProximas = "moon/phases/date?date=" + anioHoy + "-" + mesHoy + "-" + diaHoy +
+                       "&nump=8";
+
+    llamarApi(rutaProximas, function (datos) {
+
+        var lista = datos.phasedata;
+        var html = "";
+
+        for (var i = 0; i < lista.length; i++) {
+
+            var f = lista[i];
+            var extra = datosFase[f.phase];
+
+            html += '<div class="lunar-tarjeta">' +
+                        '<div class="lunar-tarjeta__fila">' +
+                            '<div class="luna" role="img" aria-label="' + f.phase + '">' +
+                                lunaHtml(extra.iluminacion, f.phase) +
+                            '</div>' +
+                            '<div>' +
+                                '<p class="lunar-tarjeta__fecha">' + formatoFecha(f.year, f.month, f.day) + '</p>' +
+                                '<h3>' + f.phase + '</h3>' +
+                                '<p class="lunar-tarjeta__datos">ILLUMINATION: ' + extra.iluminacion +
+                                '% · AGE: ' + extra.edad + ' DAYS</p>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+        }
+
+        $("#listaProximas").html(html);
+
+    });
+
+
+    // PASO 8: CALENDARIO INTERACTIVO
+
+    function dibujarCalendario() {
+
+        $("#calMes").text(nombresMes[mesVista - 1]);
+        $("#calAnio").val(anioVista);
+
+        var primerDia = new Date(anioVista, mesVista - 1, 1).getDay();   
+        var huecos = (primerDia + 6) % 7;                                
+        var totalDias = new Date(anioVista, mesVista, 0).getDate();      
+
+        var html = "";
+
+        // Huecos vacíos antes del día 1
+        for (var h = 0; h < huecos; h++) {
+            html += '<span class="cal-vacio"></span>';
+        }
+
+        // Los días del mes
+        for (var d = 1; d <= totalDias; d++) {
+
+            var clases = "cal-dia";
+
+            // Hoy
+            if (d === diaHoy && mesVista === mesHoy && anioVista === anioHoy) {
+                clases += " cal-hoy";
+            }
+
+            // Día elegido
+            if (fechaElegida !== null &&
+                fechaElegida.dia === d &&
+                fechaElegida.mes === mesVista &&
+                fechaElegida.anio === anioVista) {
+                clases += " cal-elegido";
+            }
+
+            html += '<span class="' + clases + '">' + d + '</span>';
+        }
+
+        $("#calDias").html(html);
+
+
+     
+        $(".cal-dia").on("click", function () {
+
+            var dia = Number($(this).text());
+
+            fechaElegida = { anio: anioVista, mes: mesVista, dia: dia };
+
+            $("#birth-date").val(formatoFecha(anioVista, mesVista, dia));
+            $("#errorLunar").text("");
+
+            $(".cal-dia").removeClass("cal-elegido");
+            $(this).addClass("cal-elegido");
+
+            pintarLunaPrincipal(anioVista, mesVista, dia);
+
+            window.location.hash = "hoy";
+
+        });
+
+
+      
+        var anioPedido = anioVista;
+        var mesPedido = mesVista;
+
+        var rutaMes = "moon/phases/date?date=" + anioPedido + "-" + mesPedido + "-1&nump=6";
+
+        llamarApi(rutaMes, function (datos) {
+
+            if (anioPedido !== anioVista || mesPedido !== mesVista) {
+                return;
+            }
+
+            var lista = datos.phasedata;
+
+            for (var i = 0; i < lista.length; i++) {
+
+                if (Number(lista[i].month) === mesPedido) {
+                    $("#calDias .cal-dia").eq(Number(lista[i].day) - 1).addClass("cal-fase");
+                }
+            }
+
+        });
+    }
+
+
+    var opcionesAnio = "";
+
+    for (var a = 1900; a <= 2100; a++) {
+        opcionesAnio += '<option value="' + a + '">' + a + '</option>';
+    }
+
+    $("#calAnio").html(opcionesAnio);
+
+    $("#calAnio").on("change", function () {
+        anioVista = Number($(this).val());
+        dibujarCalendario();
+    });
+
+
+    // Flecha: mes anterior
+    $("#calAnterior").on("click", function () {
+
+        mesVista = mesVista - 1;
+
+        if (mesVista < 1) {
+            mesVista = 12;
+            anioVista = anioVista - 1;
+        }
+
+        if (anioVista < 1900) {
+            anioVista = 1900;
+            mesVista = 1;
+        }
+
+        dibujarCalendario();
+    });
+
+
+    // Flecha: mes siguiente
+    $("#calSiguiente").on("click", function () {
+
+        mesVista = mesVista + 1;
+
+        if (mesVista > 12) {
+            mesVista = 1;
+            anioVista = anioVista + 1;
+        }
+
+        if (anioVista > 2100) {
+            anioVista = 2100;
+            mesVista = 12;
+        }
+
+        dibujarCalendario();
+    });
+
+
+    // Dibujamos el calendario por primera vez (mes de hoy)
+    dibujarCalendario();
+
 }
+
 
 
 
