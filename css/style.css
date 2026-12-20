@@ -1234,10 +1234,6 @@ body.light-mode .cal-fase::after {
     animation: none;
 }
 
-
-
-
-
 /* FOOTER - de los explorer*/
 
 .footer {
@@ -1302,3 +1298,543 @@ body.light-mode .cal-fase::after {
 }
 
 
+/* ORDENADOR */
+
+@media (min-width: 1025px) {
+
+    .portals {
+        gap: 24px;
+    }
+
+    .lunar-page {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .footer-content {
+        flex-wrap: nowrap;
+    }
+
+}
+
+
+/* TABLET */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .header {
+        padding: 30px 5%;
+    }
+
+    .logo {
+        font-size: 44px;
+    }
+
+    /* MOON PHASES */
+
+    .lunar-page {
+        gap: 70px;
+        padding: 30px 5% 60px;
+    }
+
+    .lunar-hoy {
+        gap: 40px;
+    }
+
+    .lunar-hoy__luna {
+        width: 280px;
+    }
+
+    .lunar-hoy__info h1 {
+        font-size: 42px;
+    }
+
+    .lunar-datos {
+        gap: 35px;
+    }
+
+    .lunar-nacimiento {
+        gap: 35px;
+    }
+
+    .lunar-form__fila {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .lunar-tarjeta {
+        width: 420px;
+    }
+
+    /* MOON INFORMATION */
+
+    .moon-info-visual {
+        width: 300px;
+        height: 300px;
+    }
+
+    .moon-info-bubble {
+        width: 350px;
+        padding: 25px 30px;
+    }
+
+    /* SOLAR ECLIPSE */
+
+    .eclipse-display {
+        width: 280px;
+        height: 280px;
+    }
+
+    .eclipse-controls {
+        width: 450px;
+    }
+
+    /* SUNRISE & SUNSET */
+
+    .acordeon {
+        width: 85%;
+        transform: none;
+    }
+
+    .acordeon__titulo {
+        min-height: 95px;
+    }
+
+    /* FOOTER */
+
+    .footer-content {
+        gap: 25px;
+    }
+
+}
+
+
+/* RESPONSIVE - MOVIL */
+
+@media (max-width: 600px) {
+
+    /* GENERAL */
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .header {
+        padding: 25px 20px;
+    }
+
+    .logo {
+        font-size: 38px;
+    }
+
+    .footer {
+        padding: 40px 25px 20px;
+    }
+
+
+    /* INDEX */
+
+    .home {
+        padding: 30px 0;
+    }
+
+    .portals {
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .portal {
+        width: 100%;
+        max-width: 330px;
+        height: 70px;
+        font-size: 16px;
+    }
+
+
+    /* MOON PHASES */
+
+    .lunar-page {
+        gap: 60px;
+        padding: 30px 20px 50px;
+    }
+
+    .lunar-hoy {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .lunar-hoy__luna {
+        width: 220px;
+        max-width: 100%;
+    }
+
+    .lunar-hoy__info h1 {
+        font-size: 36px;
+        margin: 20px 0;
+    }
+
+    .lunar-datos {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+
+    .lunar-datos__item span {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .lunar-datos__item p {
+        font-size: 14px;
+    }
+
+    .lunar-nacimiento {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 35px;
+    }
+
+    .lunar-form {
+        width: 100%;
+    }
+
+    .lunar-form h2 {
+        font-size: 19px;
+    }
+
+    .lunar-form__fila {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .lunar-selector {
+        width: 100%;
+    }
+
+    .lunar-fecha {
+        font-size: 16px;
+    }
+
+    .lunar-boton {
+        width: 150px;
+        height: 48px;
+        font-size: 15px;
+    }
+
+    .lunar-tarjeta {
+        width: 100%;
+        padding: 12px;
+        border-radius: 25px;
+    }
+
+    .lunar-tarjeta__fila {
+        gap: 15px;
+    }
+
+    .lunar-tarjeta .luna {
+        width: 95px;
+    }
+
+    .lunar-tarjeta__fecha {
+        font-size: 13px;
+    }
+
+    .lunar-tarjeta h3 {
+        font-size: 17px;
+    }
+
+    .lunar-tarjeta__datos {
+        font-size: 10px;
+    }
+
+    .lunar-calendario {
+        width: 100%;
+    }
+
+    .cal-cabecera {
+        margin-bottom: 25px;
+    }
+
+    .cal-cabecera h2 {
+        font-size: 16px;
+        gap: 5px;
+    }
+
+    .cal-flecha {
+        font-size: 28px;
+        padding: 0 5px;
+    }
+
+    .cal-anio {
+        font-size: 16px;
+    }
+
+    .cal-dias {
+        row-gap: 22px;
+        margin-top: 25px;
+    }
+
+    .cal-dia {
+        font-size: 14px;
+    }
+
+    .lunar-proximas h2 {
+        font-size: 19px;
+        margin-bottom: 25px;
+    }
+
+    .lunar-lista {
+        gap: 20px;
+    }
+
+
+    /* MOON INFORMATION */
+
+    .moon-info-page {
+        min-height: auto;
+    }
+
+    .moon-info-section {
+        padding: 50px 20px 90px;
+    }
+
+    .moon-info-visual {
+        width: 220px;
+        height: 220px;
+    }
+
+    .moon-info-point {
+        width: 25px;
+        height: 25px;
+    }
+
+    .moon-info-bubble {
+        top: auto;
+        left: 50%;
+        bottom: -65px;
+        transform: translateX(-50%);
+        width: calc(100vw - 40px);
+        min-height: auto;
+        padding: 20px 25px;
+        border-radius: 40px;
+    }
+
+    .moon-info-bubble p {
+        font-size: 11px;
+    }
+
+
+    /* SOLAR ECLIPSE */
+
+    
+    .eclipse-section {
+    min-height: auto;
+    padding: 40px 20px 60px;
+    }
+
+    .eclipse-section h1 {
+    font-size: 20px;
+    }
+
+   .eclipse-display {
+    width: 240px;
+    height: 240px;
+    margin-top: 40px;
+}
+
+.eclipse-sun,
+.eclipse-moon {
+    width: 135px;
+    height: 135px;
+}
+
+.eclipse-glow {
+    width: 200px;
+    height: 200px;
+}
+
+/* DESLIZADOR Y DATOS */
+
+.eclipse-controls {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 25px;
+}
+
+.eclipse-data {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.eclipse-item {
+    gap: 10px;
+}
+
+.eclipse-item span {
+    font-size: 11px;
+}
+
+.eclipse-item p {
+    font-size: 13px;
+}
+
+.eclipse-instruction {
+    font-size: 9px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+/* SEPARADOR */
+
+.eclipse-divider {
+    min-height: 80px;
+    font-size: 12px;
+    gap: 12px;
+}
+
+/* FASES EN VERTICAL */
+
+.eclipse-phases {
+    min-height: auto;
+    padding: 50px 20px 80px;
+}
+
+.phases-list {
+    width: auto;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 55px;
+}
+
+.phase {
+    width: 45px;
+    height: 45px;
+}
+
+.phase-sun,
+.phase-crescent-one::after,
+.phase-crescent-two::after {
+    width: 45px;
+    height: 45px;
+}
+
+.phase-crescent-one::after {
+    left: 12px;
+}
+
+.phase-crescent-two::after {
+    right: 12px;
+}
+
+.eclipse-phases h2 {
+    margin-top: 90px;
+    font-size: 15px;
+}
+
+
+
+
+    
+
+    /* SUNRISE & SUNSET */
+
+    .sunrise-page {
+        gap: 40px;
+        padding: 20px 15px 40px;
+    }
+
+    .acordeon {
+        width: 100%;
+        transform: none;
+    }
+
+    .acordeon__item {
+        border-radius: 35px;
+    }
+
+    .acordeon__titulo {
+        min-height: 75px;
+        padding: 20px 25px;
+        font-size: 15px;
+    }
+
+    .acordeon__titulo.abierto {
+        min-height: 65px;
+        padding-bottom: 15px;
+    }
+
+    .acordeon__interior {
+        padding: 0 25px 25px;
+    }
+
+    .acordeon__texto p {
+        font-size: 11px;
+    }
+
+
+    /* SKYLIGHT */
+
+    .skylight-section {
+        width: 100%;
+        margin: 0;
+    }
+
+    .skylight-spot {
+        width: 100%;
+        height: 65vh;
+        height: 65dvh;
+        min-height: 350px;
+    }
+
+    .skylight-wall {
+        width: 50%;
+        left: 25%;
+    }
+
+    .skylight-sun {
+        width: 35px;
+        height: 35px;
+        margin-left: -17px;
+        margin-top: -17px;
+    }
+
+    .skylight-arrows {
+        font-size: 24px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-content {
+        flex-wrap: wrap;
+        gap: 35px;
+        padding-bottom: 40px;
+    }
+
+    .footer-logo {
+        width: 100%;
+        font-size: 32px;
+    }
+
+    .footer-contact,
+    .footer-links,
+    .footer-social {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .footer-bottom p {
+        font-size: 8px;
+    }
+
+}
