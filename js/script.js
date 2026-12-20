@@ -182,3 +182,123 @@ if (eclipseRange) {
 
 }
 
+// TRAGALUZ 
+
+if ($("#skylightSpot").length > 0) {
+
+    var skylightSpot = $("#skylightSpot");
+    var room = $("#skylightRoom");
+    var sky = $("#skylightSky");
+    var sun = $("#skylightSun");
+    var arrows = $("#skylightArrows");
+    var beam = $("#lightBeam");
+
+    var t= 1 / 8;
+    var direction =1;
+    var dragging = false;
+    var lastX = 0;
+
+    function sunX(t) {
+        return sky.width() * (0.5 - Math.cos(Math.PI * t) * 0.48);
+    }
+
+    function sunY(t) {
+        return sky.height() * (0.66 - Math.sin(Math.PI * t) * 0.5);
+    }
+
+    function updateSkylight() {
+
+        var x = sunX(t);
+        var y = sunY(t);
+
+
+        sun.css("left" , x + "px");
+        sun.css("top" , y + "px");
+        
+        var angle = Math.atan2(sunY(t + 0.01) - y, sunX(t + 0.01) - x) * 180 / Math.PI;
+        
+        if (direction === -1) {
+            angle = angle + 180; 
+        }
+        
+        arrows.css("transform", "rotate(" + angle + "deg)");
+        
+        
+        var altitude =Math.sin(Math.PI * t) * 90;
+        var light =Math.sin(altitude * Math.PI / 180);
+        
+        var tilt = 90 - altitude;
+        
+        if (t > 0.5) {
+            tilt = -tilt;
+        }
+        
+        if (tilt > 65) {
+            tilt = 65;
+        }
+        
+        if (tilt < -65) {
+            tilt = -65;
+        }
+        
+        beam.css("transform", "skewX(" + tilt + "deg)");
+        beam.css("opacity", light);
+        
+        
+        room.css("filter", "brightness(" + (0.55 + light * 0.45) +")");
+    }
+    
+    skylightSpot.on("pointerdown", function (event) {
+        dragging = true;
+        lastX = event.clientX;
+        skylightSpot.addClass("dragging");
+        skylightSpot.addClass("touched");     
+    });
+
+    $(window).on("pointermove", function (event) {
+
+        if (dragging === true) {
+
+            var move = event.clientX - lastX;
+            lastX = event.clientX;
+
+            if (move > 0) {
+                direction = 1;
+            }
+
+            if (move < 0) {
+                direction = -1;
+            }
+
+            
+            t = t + move / sky.width();
+
+            if (t < 0) {
+                t = 0;
+            }
+
+            if (t > 1) {
+                t = 1;
+            }
+
+            updateSkylight();
+        }
+
+    });
+
+    function stopDragging() {
+        dragging = false;
+        skylightSpot.removeClass("dragging");
+    }
+
+    $(window).on("pointerup", stopDragging);
+    $(window).on("pointercancel", stopDragging);
+
+    $(window).on("resize", updateSkylight);
+
+    updateSkylight();
+
+}
+
+
+
