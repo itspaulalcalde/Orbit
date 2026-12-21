@@ -1,3 +1,14 @@
+// AOS
+
+if (typeof AOS !== "undefined") {
+
+    AOS.init({
+        duration: 800,
+        once: true
+    });
+
+}
+
 
 // ACORDEÓN
 
@@ -19,7 +30,6 @@ if (typeof jQuery !== "undefined") {
     });
 
 }
-
 
 
 
@@ -656,7 +666,7 @@ if ($("#hoyFase").length > 0) {
             var f = lista[i];
             var extra = datosFase[f.phase];
 
-            html += '<div class="lunar-tarjeta">' +
+            html += '<div class="lunar-tarjeta" data-aos="fade-up" data-aos-delay="' + (i * 100) + '">' +
                         '<div class="lunar-tarjeta__fila">' +
                             '<div class="luna" role="img" aria-label="' + f.phase + '">' +
                                 lunaHtml(extra.iluminacion, f.phase) +
@@ -672,6 +682,10 @@ if ($("#hoyFase").length > 0) {
         }
 
         $("#listaProximas").html(html);
+
+        if (typeof AOS !== "undefined") {
+        AOS.refresh();
+}
 
     });
 

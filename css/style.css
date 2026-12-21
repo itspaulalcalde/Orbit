@@ -130,16 +130,11 @@ main {
     flex-direction: column;
     align-items: center;
     gap: 100px;
-    padding: 20px 4% 80px;
+    padding: 170px 4% 80px;
 }
 
 
-/* LA LUNA DIBUJADA
-   Una sola foto de la luna llena (img/moon.png) usada dos veces:
-   - .luna__sombra: la foto muy oscura (la parte sin luz)
-   - .luna__luz: la foto normal, recortada con clip-path desde el JS
-     (solo se ve la parte iluminada de ese día)
-   Si no existe la foto, se ve un degradado gris */
+/* LA LUNA DIBUJADA */
 
 .luna {
     position: relative;
@@ -1477,7 +1472,7 @@ body.light-mode .cal-fase::after {
 
     .lunar-page {
         gap: 70px;
-        padding: 30px 5% 60px;
+        padding: 150px 5% 60px;
     }
 
     .lunar-hoy {
@@ -1599,7 +1594,7 @@ body.light-mode .cal-fase::after {
 
     .lunar-page {
         gap: 60px;
-        padding: 30px 20px 50px;
+        padding: 130px 20px 50px;
     }
 
     .lunar-hoy {

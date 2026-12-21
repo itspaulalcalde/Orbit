@@ -10,6 +10,8 @@
 
     <link rel="stylesheet" href="css/style.css">
 
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
 </head>
 
 <body>
@@ -32,10 +34,11 @@
         <section class="lunar-hoy" id="hoy">
 
             <!-- La luna se dibuja desde el JS -->
-            <div class="luna lunar-hoy__luna" id="hoyLuna"
-                 role="img" aria-label="Moon phase today"></div>
+            <div class="luna lunar-hoy__luna" data-aos="zoom-in" data-aos-delay="0"
+                id="hoyLuna"
+                role="img" aria-label="Moon phase today"></div>
 
-            <div class="lunar-hoy__info">
+            <div class="lunar-hoy__info" data-aos="fade-left" data-aos-delay="300">
 
                 <p class="lunar-hoy__fecha" id="hoyFecha">MOON PHASE</p>
 
@@ -198,6 +201,10 @@
     <!-- JQUERY -->
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- AOS -->
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <!-- JAVASCRIPT -->
 
